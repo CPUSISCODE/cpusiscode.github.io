@@ -88,11 +88,19 @@
   "s": 68
  },
  {
-  "id": "12-ponto-facial-computador",
+  "id": "12-configurar-computador-impressora",
   "g": "loja",
   "n": 12,
+  "t": "Configurar o computador e a impressora térmica",
+  "d": "Webcam e impressora no USB, o configurador do Farol Ponto (impressora padrão e atalho em tela cheia), ativar e testar a impressora.",
+  "s": 110
+ },
+ {
+  "id": "13-ponto-facial-computador",
+  "g": "loja",
+  "n": 13,
   "t": "Ponto facial no computador da loja",
   "d": "Autorizar o computador com webcam, bater o ponto só olhando para a câmera e o comprovante na impressora térmica.",
-  "s": 93
+  "s": 95
  }
 ]

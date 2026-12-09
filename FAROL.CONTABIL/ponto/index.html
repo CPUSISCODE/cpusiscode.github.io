@@ -34,6 +34,7 @@ label { display: block; font-size: 14px; color: var(--fraco); margin: 10px 0 4px
 input, select, textarea { width: 100%; padding: 12px 13px; border: 1px solid var(--linha); border-radius: 11px; background: var(--fundo); outline: none; }
 input:focus, select:focus, textarea:focus { border-color: var(--cor); }
 textarea { min-height: 80px; resize: vertical; }
+a.btn { text-align: center; text-decoration: none; box-sizing: border-box; }
 .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px; font-weight: 700; cursor: pointer; background: var(--cor); color: #fff; margin-top: 14px; font-size: 16px; }
 @media (prefers-color-scheme: dark) { .btn { color: #0b1523; } }
 .btn.sec { background: transparent; color: var(--cor); border: 1.5px solid var(--cor); }
@@ -199,7 +200,7 @@ body.quiosque main { max-width: 1280px; padding: 14px 18px 18px; }
 'use strict';
 /* ================= Farol Ponto — app do colaborador (Cem Por Um Sistemas) ================= */
 var API = 'https://cidvuirvojpsmukfxpll.supabase.co/functions/v1/farol';
-var VERSAO_PONTO = '1.5';
+var VERSAO_PONTO = '1.6';
 var S = { token: '', perfil: null, senhaLogin: '', hoje: null, aba: 'inicio', mes: '', stream: null, modelos: null, instalar: null };
 var NOMES = ['Entrada', 'Saída para o intervalo', 'Volta do intervalo', 'Saída'];
 var TIPOS = { folga: 'Troca de folga / folga compensatória', inclusao: 'Batida esquecida', atestado: 'Atestado médico', falta_justificada: 'Falta justificada', desconsiderar: 'Desconsiderar batida errada', abono: 'Abono', folga: 'Folga compensatória', ferias: 'Férias' };
@@ -893,7 +894,10 @@ function telaLojaAtivar() {
   $('tela').innerHTML = '<div class="cartao"><h1>Ponto da loja</h1><p class="fraco">Use este tablet como ponto da empresa: os colaboradores batem com o CPF e o rosto (ou o PIN). ' +
     'Peça ao RH para clicar em <b>Tablet da loja → Autorizar um aparelho</b> no portal e digite aqui o código de 8 números.</p>' +
     '<label for="ljCod">Código do RH</label><input id="ljCod" inputmode="numeric" maxlength="9" placeholder="0000 0000" style="font-size:26px;letter-spacing:4px;text-align:center">' +
-    '<button class="btn" id="btLjAtivar">Ativar este aparelho</button><button class="btn sec" id="btLjVoltar">Voltar</button><div class="msg" id="mLoja"></div></div>';
+    '<button class="btn" id="btLjAtivar">Ativar este aparelho</button><button class="btn sec" id="btLjVoltar">Voltar</button><div class="msg" id="mLoja"></div></div>' +
+    '<div class="cartao"><h2 style="margin-top:0">Computador com webcam e impressora térmica?</h2><p class="fraco">Antes de ativar, baixe e rode o <b>configurador do computador</b>: ele deixa a impressora térmica como padrão do Windows, ' +
+    'cria o atalho <b>Farol Ponto</b> (tela cheia, imprime direto, abre sozinho ao ligar) e deixa a tela sempre acesa. Depois, ative pelo atalho.</p>' +
+    '<a class="btn sec" id="lkConfigurador" href="computador/Configurar-Farol-Ponto.cmd" download="Configurar-Farol-Ponto.cmd">Baixar o configurador do computador</a></div>';
   var cod = $('ljCod'); cod.oninput = function () { var v = cod.value.replace(/\D/g, '').slice(0, 8); cod.value = v.length > 4 ? v.slice(0, 4) + ' ' + v.slice(4) : v; };
   $('btLjVoltar').onclick = telaLogin;
   $('btLjAtivar').onclick = function () {
@@ -929,7 +933,7 @@ function telaLojaCpf() {
     '<div class="msg" id="mLoja"></div>' +
     (facial ? '<button class="btn sec" id="btLjFacial" type="button">Voltar ao reconhecimento facial</button>' : '') + '</div>' +
     '<p class="fraco" style="text-align:center;font-size:13px"><button class="btn peq sec" id="btLjPrim" type="button" style="width:auto;display:inline-block">Primeiro acesso (cadastrar rosto ou PIN)</button><br><br>' +
-    'Farol Ponto ' + VERSAO_PONTO + ' · ponto da loja · <a href="#" id="lkLjDesat">desativar este aparelho</a></p>';
+    'Farol Ponto ' + VERSAO_PONTO + ' · ponto da loja · ' + lkTesteImp() + '<a href="#" id="lkLjDesat">desativar este aparelho</a></p>';
   // no computador com reconhecimento facial, o teclado de CPF é só a alternativa: sem uso por 1 minuto, volta para a câmera
   if (facial) { $('btLjFacial').onclick = telaLojaFacial; lojaVoltaEm(60); }
   var vis = function () { $('ljCpf').innerHTML = LOJA.cpf ? esc(mascaraCpf(LOJA.cpf)) : '&nbsp;'; };
@@ -944,7 +948,7 @@ function telaLojaCpf() {
     };
   });
   $('btLjPrim').onclick = function () { clearTimeout(LOJA.volta); marcaPrimeiroAcessoLoja(true); telaLogin(); };
-  $('lkLjDesat').onclick = lojaDesativar;
+  $('lkLjDesat').onclick = lojaDesativar; ligaTesteImp();
 }
 function lojaIdentificar() {
   mensagem('mLoja', 'Procurando…', 'ok');
@@ -1053,14 +1057,14 @@ function telaLojaFacial() {
       '<ol class="ljPassos"><li>Fique de frente para a câmera, perto da tela.</li><li>Vire o rosto devagar para um lado, para o outro e olhe de frente.</li>' +
         '<li>Pronto: o ponto é registrado' + (i.imprimir ? ' e o comprovante sai na impressora' : '') + '.</li></ol>' +
       '<div class="ljRodape"><button class="btn peq sec" id="btLjCpf" type="button">Bater com CPF</button> <button class="btn peq sec" id="btLjPrim" type="button">Primeiro acesso</button>' +
-        '<p class="fraco">Farol Ponto ' + VERSAO_PONTO + ' · reconhecimento facial · <a href="#" id="lkLjDesat">desativar este aparelho</a></p></div>' +
+        '<p class="fraco">Farol Ponto ' + VERSAO_PONTO + ' · reconhecimento facial · ' + lkTesteImp() + '<a href="#" id="lkLjDesat">desativar este aparelho</a></p></div>' +
     '</div>' +
     '<div class="ljCam" id="ljCam"><video id="ljVideo" autoplay muted playsinline></video><div class="moldura" id="moldura"></div>' +
       '<div class="ljStatus" id="dica">Ligando a câmera…</div><div class="ljFalha oculto" id="ljFalha"></div></div>' +
   '</div>';
   $('btLjCpf').onclick = function () { telaLojaCpf(); }; // telaLojaCpf desliga a câmera daqui
   $('btLjPrim').onclick = function () { sairFacial(); marcaPrimeiroAcessoLoja(true); telaLogin(); };
-  $('lkLjDesat').onclick = lojaDesativar;
+  $('lkLjDesat').onclick = lojaDesativar; ligaTesteImp();
   var video = FACIAL.video = $('ljVideo');
   abrirCamera(video).then(function () {
     var st = video.srcObject;
@@ -1180,6 +1184,14 @@ function facialMostra(tipo, html, ms, ger) {
    o CSS @media print com body.cupomAtivo esconde todo o resto e deixa só o cupom.
    IMPORTANTE: com o Chrome aberto com --kiosk-printing (atalho "Abrir Farol Ponto.bat") a impressão sai DIRETO na
    impressora padrão do Windows, sem janela. Sem essa opção, o Chrome mostra a janela de impressão normal. */
+// teste da impressora térmica (rodapé do ponto da loja, quando o RH ligou a impressão do comprovante)
+function lkTesteImp() { return LOJA.info && LOJA.info.imprimir ? '<a href="#" id="lkTesteImp">testar a impressora</a> · ' : ''; }
+function ligaTesteImp() { var a = $('lkTesteImp'); if (a) a.onclick = function (e) { e.preventDefault(); imprimirTeste(); }; }
+function imprimirTeste() {
+  var i = LOJA.info || {}, d = new Date();
+  imprimirCupom({ teste: true, empregador: i.razao || i.empresa, cnpj: i.cnpj, local: i.local, trabalhador: 'TESTE DA IMPRESSORA', data: d.toLocaleDateString('pt-BR'),
+    hora: d.toLocaleTimeString('pt-BR'), batida: i.nome || 'Ponto da loja', registro_inpi: i.inpi }, i);
+}
 function imprimirCupom(c, info) {
   c = c || {}; info = info || {};
   var papel = String(info.papel || '80') === '58' ? 58 : 80;
@@ -1191,7 +1203,8 @@ function imprimirCupom(c, info) {
   var app = location.origin + location.pathname;
   cp.className = 'cp' + papel;
   cp.innerHTML =
-    '<div class="cpT">COMPROVANTE DE REGISTRO DE PONTO DO TRABALHADOR</div><div class="cpSep"></div>' +
+    (c.teste ? '<div class="cpT">TESTE DA IMPRESSORA</div><div class="cpC">Não vale como registro de ponto.<br>Se este papel saiu inteiro, com as bordas e o corte certos, a impressora está pronta.</div>'
+      : '<div class="cpT">COMPROVANTE DE REGISTRO DE PONTO DO TRABALHADOR</div>') + '<div class="cpSep"></div>' +
     lin('Empregador', c.empregador || info.razao || info.empresa) + lin('CNPJ', c.cnpj || info.cnpj) + lin('CEI/CAEPF/CNO', c.cei_caepf_cno) + lin('Local', c.local || info.local) +
     '<div class="cpSep"></div>' + lin('Trabalhador', c.trabalhador) + lin('CPF', c.cpf ? mascaraCpf(String(c.cpf)) : '') +
     '<div class="cpSep"></div>' + lin('Data e hora da marcação', c.data) + '<div class="cpHora">' + esc(c.hora || '') + '</div>' + lin('Marcação', c.batida) + lin('NSR', c.nsr) +
