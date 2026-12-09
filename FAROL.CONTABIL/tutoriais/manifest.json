@@ -1,0 +1,342 @@
+{
+ "versao": 1,
+ "atualizado": "2026-12-09",
+ "itens": [
+  {
+   "id": "TUT_01_Painel",
+   "arquivo": "tutoriais/TUT_01_Painel.mp4",
+   "titulo": "Painel dos clientes",
+   "categoria": "Navegação",
+   "publico": "contador",
+   "intro": "Sua carteira inteira numa tela.",
+   "passos": [
+    {
+     "titulo": "faturamento da carteira",
+     "texto": "no topo, o faturamento somado de todos os clientes, com notas e compras do mês."
+    },
+    {
+     "titulo": "limite do Simples e DAS",
+     "texto": "quem está perto do limite do Simples, e as receitas a segregar no DAS."
+    },
+    {
+     "titulo": "alertas e fechamento",
+     "texto": "os alertas mostram o que precisa de ação; o fechamento mostra quem já enviou tudo."
+    }
+   ]
+  },
+  {
+   "id": "TUT_02_Clientes",
+   "arquivo": "tutoriais/TUT_02_Clientes.mp4",
+   "titulo": "Lista de clientes",
+   "categoria": "Navegação",
+   "publico": "contador",
+   "intro": "É daqui que você entra em cada empresa.",
+   "passos": [
+    {
+     "titulo": "toda a carteira",
+     "texto": "todos os clientes, com regime, situação do mês e atalho para abrir."
+    },
+    {
+     "titulo": "abrir a empresa",
+     "texto": "clique no cliente para abrir e navegar pelas abas fiscais dele."
+    }
+   ]
+  },
+  {
+   "id": "TUT_03_Dia_a_dia",
+   "arquivo": "tutoriais/TUT_03_Dia_a_dia.mp4",
+   "titulo": "Dia a dia",
+   "categoria": "Dentro do cliente",
+   "publico": "ambos",
+   "intro": "A tela que o cliente mais olha.",
+   "passos": [
+    {
+     "titulo": "notas do mês",
+     "texto": "no topo, notas emitidas, cupons e compras do mês, com valor e quantidade."
+    },
+    {
+     "titulo": "o calendário",
+     "texto": "o calendário mostra, dia a dia, quanto a empresa vendeu."
+    },
+    {
+     "titulo": "gráficos simples",
+     "texto": "os gráficos resumem vendas e entradas. O cliente vê sem precisar ser contador."
+    }
+   ]
+  },
+  {
+   "id": "TUT_04_Apuracao",
+   "arquivo": "tutoriais/TUT_04_Apuracao.mp4",
+   "titulo": "Apuração fiscal",
+   "categoria": "Dentro do cliente",
+   "publico": "contador",
+   "intro": "Os impostos do mês, resumidos.",
+   "passos": [
+    {
+     "titulo": "o movimento do mês",
+     "texto": "no topo, o movimento do mês — saídas, entradas e tributos somados."
+    },
+    {
+     "titulo": "o regime do cliente",
+     "texto": "o portal aponta o regime. Se não identifica, avisa e estima, para você conferir."
+    }
+   ]
+  },
+  {
+   "id": "TUT_05_Tributacao",
+   "arquivo": "tutoriais/TUT_05_Tributacao.mp4",
+   "titulo": "Tributação",
+   "categoria": "Dentro do cliente",
+   "publico": "contador",
+   "intro": "Como cada nota foi tributada.",
+   "passos": [
+    {
+     "titulo": "por CFOP e CST",
+     "texto": "a tabela separa saídas e entradas por CFOP e CST, com base, ICMS e PIS/COFINS."
+    },
+    {
+     "titulo": "onde não bate",
+     "texto": "você vê rápido se algum CFOP ou CST está fora do esperado para o regime."
+    }
+   ]
+  },
+  {
+   "id": "TUT_06_Produtos",
+   "arquivo": "tutoriais/TUT_06_Produtos.mp4",
+   "titulo": "Produtos",
+   "categoria": "Dentro do cliente",
+   "publico": "contador",
+   "intro": "O que a empresa vende, item a item.",
+   "passos": [
+    {
+     "titulo": "produtos do mês",
+     "texto": "cada produto com NCM, CST, quantidade e valor, separando saídas e entradas."
+    },
+    {
+     "titulo": "onde conferir",
+     "texto": "a melhor tela para achar um produto com cadastro fiscal errado."
+    }
+   ]
+  },
+  {
+   "id": "TUT_07_Analise_fiscal",
+   "arquivo": "tutoriais/TUT_07_Analise_fiscal.mp4",
+   "titulo": "Análise fiscal dos produtos",
+   "categoria": "Dentro do cliente",
+   "publico": "ambos",
+   "intro": "O portal aponta o cadastro errado.",
+   "passos": [
+    {
+     "titulo": "o que ele checa",
+     "texto": "o portal olha o cadastro fiscal dos produtos e aponta divergências, item por item."
+    },
+    {
+     "titulo": "o contador age",
+     "texto": "o contador corrige junto com o cliente, e isso reflete nas próximas notas."
+    }
+   ]
+  },
+  {
+   "id": "TUT_08_Cancelamentos",
+   "arquivo": "tutoriais/TUT_08_Cancelamentos.mp4",
+   "titulo": "Cancelamentos e numeração",
+   "categoria": "Dentro do cliente",
+   "publico": "ambos",
+   "intro": "E a numeração das notas.",
+   "passos": [
+    {
+     "titulo": "cancelados e inutilizados",
+     "texto": "os documentos cancelados e as inutilizações do mês."
+    },
+    {
+     "titulo": "falha na numeração",
+     "texto": "avisa quando falta um número na sequência, antes de virar problema na Sefaz."
+    }
+   ]
+  },
+  {
+   "id": "TUT_09_Reforma",
+   "arquivo": "tutoriais/TUT_09_Reforma.mp4",
+   "titulo": "Reforma (IBS/CBS)",
+   "categoria": "Reforma tributária",
+   "publico": "ambos",
+   "intro": "IBS e CBS nas notas do cliente.",
+   "passos": [
+    {
+     "titulo": "CST e cClassTrib",
+     "texto": "o CST e o cClassTrib usados nas notas, por saída e entrada."
+    },
+    {
+     "titulo": "quem ainda não emite",
+     "texto": "você identifica os clientes que ainda não emitem com os novos impostos."
+    }
+   ]
+  },
+  {
+   "id": "TUT_10_Conferencia",
+   "arquivo": "tutoriais/TUT_10_Conferencia.mp4",
+   "titulo": "Conferência IBS/CBS",
+   "categoria": "Reforma tributária",
+   "publico": "contador",
+   "intro": "Se os valores dos novos impostos batem.",
+   "passos": [
+    {
+     "titulo": "o que ele confere",
+     "texto": "o portal recalcula o IBS e o CBS das notas e compara com o que veio no XML."
+    },
+    {
+     "titulo": "onde olhar",
+     "texto": "quando algo diverge, ele destaca, para o contador revisar antes da entrega."
+    }
+   ]
+  },
+  {
+   "id": "TUT_11_Calculadora",
+   "arquivo": "tutoriais/TUT_11_Calculadora.mp4",
+   "titulo": "Calculadora",
+   "categoria": "Dentro do cliente",
+   "publico": "contador",
+   "intro": "Simule o imposto do mês.",
+   "passos": [
+    {
+     "titulo": "já vem preenchida",
+     "texto": "ela já puxa o faturamento do mês. Você confere o regime e os parâmetros."
+    },
+    {
+     "titulo": "o resultado",
+     "texto": "mostra o imposto estimado na hora, ótimo para explicar o valor ao cliente."
+    }
+   ]
+  },
+  {
+   "id": "TUT_12_Buscar_XML",
+   "arquivo": "tutoriais/TUT_12_Buscar_XML.mp4",
+   "titulo": "Buscar XML",
+   "categoria": "Dentro do cliente",
+   "publico": "ambos",
+   "intro": "Qualquer nota em segundos.",
+   "passos": [
+    {
+     "titulo": "pesquisar a nota",
+     "texto": "pesquise por número, chave, valor ou data. A lista filtra na hora."
+    },
+    {
+     "titulo": "baixar o mês",
+     "texto": "baixe os XMLs com um clique. O cliente também baixa os dele por aqui."
+    }
+   ]
+  },
+  {
+   "id": "TUT_13_NCMs",
+   "arquivo": "tutoriais/TUT_13_NCMs.mp4",
+   "titulo": "NCMs",
+   "categoria": "Dentro do cliente",
+   "publico": "contador",
+   "intro": "O resumo por classificação fiscal.",
+   "passos": [
+    {
+     "titulo": "cada NCM do mês",
+     "texto": "cada NCM com CST, CST de PIS, CFOP e valor, separando saídas e entradas."
+    },
+    {
+     "titulo": "NCM sem CEST",
+     "texto": "é aqui que você acha um NCM com ICMS ST sem CEST, e corrige."
+    }
+   ]
+  },
+  {
+   "id": "TUT_14_PIS_COFINS",
+   "arquivo": "tutoriais/TUT_14_PIS_COFINS.mp4",
+   "titulo": "PIS/COFINS",
+   "categoria": "Dentro do cliente",
+   "publico": "contador",
+   "intro": "Monofásico, alíquota zero e tributado.",
+   "passos": [
+    {
+     "titulo": "por situação tributária",
+     "texto": "separa por situação de PIS e COFINS: tributado, monofásico, alíquota zero, por saída e entrada."
+    },
+    {
+     "titulo": "o que confere",
+     "texto": "você confere se o monofásico está certo, e evita pagar imposto de novo sobre ele."
+    }
+   ]
+  },
+  {
+   "id": "TUT_15_Devolucoes",
+   "arquivo": "tutoriais/TUT_15_Devolucoes.mp4",
+   "titulo": "Devoluções",
+   "categoria": "Dentro do cliente",
+   "publico": "contador",
+   "intro": "Devoluções de venda e de compra.",
+   "passos": [
+    {
+     "titulo": "cada devolução",
+     "texto": "tipo, número, data, CFOP, participante e valor de cada devolução."
+    },
+    {
+     "titulo": "por que importa",
+     "texto": "ajuda a não esquecer o crédito da devolução de venda na apuração."
+    }
+   ]
+  },
+  {
+   "id": "TUT_16_Pagamentos",
+   "arquivo": "tutoriais/TUT_16_Pagamentos.mp4",
+   "titulo": "Pagamentos",
+   "categoria": "Dentro do cliente",
+   "publico": "ambos",
+   "intro": "Como o cliente recebe nas vendas.",
+   "passos": [
+    {
+     "titulo": "por forma",
+     "texto": "separa por forma — dinheiro, Pix, crédito e débito — com valor e quantidade."
+    },
+    {
+     "titulo": "o cliente adora",
+     "texto": "o empresário gosta: mostra o perfil de recebimento do negócio dele."
+    }
+   ]
+  },
+  {
+   "id": "TUT_17_Triangulacao",
+   "arquivo": "tutoriais/TUT_17_Triangulacao.mp4",
+   "titulo": "Triangulação",
+   "categoria": "Conciliação",
+   "publico": "contador",
+   "intro": "Sefaz × sistema × SPED, nota a nota.",
+   "passos": [
+    {
+     "titulo": "suba o relatório",
+     "texto": "baixe o relatório do mês na Sefaz e suba aqui, em PDF ou Excel."
+    },
+    {
+     "titulo": "login da Sefaz",
+     "texto": "aqui, dentro do cliente, deixe o login e a senha da Sefaz, criptografados, para a busca ficar automática."
+    },
+    {
+     "titulo": "o que não bateu",
+     "texto": "o Farol mostra o resumo e aponta o que não bateu — valor diferente ou nota faltando."
+    }
+   ]
+  },
+  {
+   "id": "TUT_18_Farol_do_Fisco",
+   "arquivo": "tutoriais/TUT_18_Farol_do_Fisco.mp4",
+   "titulo": "Farol do Fisco",
+   "categoria": "Novidades",
+   "publico": "contador",
+   "intro": "O radar do portal na Receita e na Sefaz.",
+   "passos": [
+    {
+     "titulo": "onde ele fica",
+     "texto": "fica no menu do contador e vai concentrar os avisos do Fisco de todos os clientes."
+    },
+    {
+     "titulo": "o que vai trazer",
+     "texto": "vai trazer a caixa postal do e-CAC, a situação fiscal, as procurações e as notas de entrada da Sefaz."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "01-app-primeiro-acesso",
+  "g": "app",
+  "n": 1,
+  "t": "Primeiro acesso",
+  "d": "Entrar com CPF e senha do RH, criar a senha, responder o termo e criar o PIN.",
+  "s": 60
+ },
+ {
+  "id": "02-app-bater-ponto",
+  "g": "app",
+  "n": 2,
+  "t": "Bater o ponto e ver o comprovante",
+  "d": "Bater com PIN ou rosto, ver e baixar o comprovante, ligar o lembrete.",
+  "s": 53
+ },
+ {
+  "id": "03-app-justificar",
+  "g": "app",
+  "n": 3,
+  "t": "Esqueci de bater / atestado",
+  "d": "Informar a batida esquecida, enviar atestado com foto e acompanhar a solicitação.",
+  "s": 77
+ },
+ {
+  "id": "04-app-meu-mes",
+  "g": "app",
+  "n": 4,
+  "t": "Meu mês e confirmação do espelho",
+  "d": "Conferir horas, banco de horas e dias, e confirmar o espelho quando o RH fecha.",
+  "s": 40
+ },
+ {
+  "id": "05-tablet-da-loja",
+  "g": "loja",
+  "n": 5,
+  "t": "Tablet da loja",
+  "d": "Ativar o tablet com o código do RH e bater com CPF e PIN ou rosto.",
+  "s": 55
+ },
+ {
+  "id": "06-rh-comecar",
+  "g": "rh",
+  "n": 6,
+  "t": "Começar: empresa, escala e colaborador",
+  "d": "Ativar o RH do cliente, criar a escala, cadastrar o colaborador e entregar a senha.",
+  "s": 104
+ },
+ {
+  "id": "07-rh-escalas-folgas-feriados",
+  "g": "rh",
+  "n": 7,
+  "t": "Escalas, folgas e feriados",
+  "d": "Escala do mês, editar a escala de alguém, folgas da semana e folgas coletivas.",
+  "s": 63
+ },
+ {
+  "id": "08-rh-painel-e-solicitacoes",
+  "g": "rh",
+  "n": 8,
+  "t": "Painel do dia e solicitações",
+  "d": "Quem está trabalhando e quem não bateu, e aceitar os pedidos de uma vez.",
+  "s": 56
+ },
+ {
+  "id": "09-rh-ferias-afastamentos",
+  "g": "rh",
+  "n": 9,
+  "t": "Férias, licenças e INSS",
+  "d": "Lançar férias com as regras da CLT, licenças e afastamentos com atestado.",
+  "s": 71
+ },
+ {
+  "id": "10-rh-fechamento-do-mes",
+  "g": "rh",
+  "n": 10,
+  "t": "Fechamento da folha do mês",
+  "d": "Conferir pendências e lançamentos, fechar o mês, baixar o PDF para a contabilidade, ver a ciência e reabrir se precisar.",
+  "s": 103
+ },
+ {
+  "id": "11-rh-arquivos-tablet-certificado",
+  "g": "rh",
+  "n": 11,
+  "t": "AFD, AEJ, tablet e certificado",
+  "d": "Baixar os arquivos fiscais, autorizar o tablet da loja e configurar o REP-P.",
+  "s": 68
+ },
+ {
+  "id": "12-ponto-facial-computador",
+  "g": "loja",
+  "n": 12,
+  "t": "Ponto facial no computador da loja",
+  "d": "Autorizar o computador com webcam, bater o ponto só olhando para a câmera e o comprovante na impressora térmica.",
+  "s": 93
+ }
+]

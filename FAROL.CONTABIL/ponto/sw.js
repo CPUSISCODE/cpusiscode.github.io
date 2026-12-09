@@ -1,6 +1,6 @@
 // Farol Ponto — guarda no aparelho o reconhecimento facial (arquivos grandes, baixados uma vez só).
 // A página e a API sempre vêm da rede: o ponto nunca é batido "offline".
-const CACHE = 'farol-ponto-v2';
+const CACHE = 'farol-ponto-v5';
 const FIXOS = ['vendor/face-api.js', 'vendor/modelos/tiny_face_detector_model-weights_manifest.json', 'vendor/modelos/tiny_face_detector_model.bin',
   'vendor/modelos/face_landmark_68_model-weights_manifest.json', 'vendor/modelos/face_landmark_68_model.bin',
   'vendor/modelos/face_recognition_model-weights_manifest.json', 'vendor/modelos/face_recognition_model.bin', 'icone-192.png', 'icone-512.png', 'img/farol-torre.png', 'img/farol-raio-e.png', 'img/farol-raio-d.png'];
@@ -15,4 +15,16 @@ self.addEventListener('fetch', (e) => {
   }
   // página: rede primeiro; sem internet mostra a última versão (só para avisar que precisa de conexão)
   e.respondWith(fetch(e.request).then((resp) => { const cp = resp.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); return resp; }).catch(() => caches.match(e.request)));
+});
+
+// lembretes (Web Push): mostra a notificação e, no toque, abre o Farol Ponto
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { corpo: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.titulo || 'Farol Ponto', { body: d.corpo || '', icon: 'icone-192.png', badge: 'icone-192.png', tag: d.tag || 'farol-ponto', renotify: true, data: { url: d.url || './' } }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const alvo = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => { for (const c of cs) if ('focus' in c) return c.focus(); return clients.openWindow(alvo); }));
 });

@@ -113,12 +113,71 @@ textarea { min-height: 80px; resize: vertical; }
 .oculto { display: none !important; }
 .termo { white-space: pre-wrap; font-size: 14px; max-height: 42vh; overflow: auto; background: var(--fundo); border: 1px solid var(--linha); border-radius: 12px; padding: 12px; }
 @media print {
+  html { background: #fff !important; }
   body * { visibility: hidden; }
   #imprimir, #imprimir * { visibility: visible; }
   #imprimir { position: absolute; left: 0; top: 0; width: 100%; color: #000; }
   .topo, .abas { display: none; }
 }
+
+/* ---- computador da loja com webcam (reconhecimento facial automático) ---- */
+body.quiosque main { max-width: 1280px; padding: 14px 18px 18px; }
+.ljFacial { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.55fr); gap: 16px; align-items: stretch; }
+.ljPainel { display: flex; flex-direction: column; justify-content: center; text-align: center; margin: 0; }
+.ljData { font-size: 18px; }
+.ljData::first-letter { text-transform: uppercase; }
+.ljRelogio { font-size: clamp(56px, 7.5vw, 104px); margin: 8px 0 12px; }
+.ljEmpresa { font-weight: 800; font-size: 20px; line-height: 1.2; }
+.ljPassos { text-align: left; margin: 18px 0 0; padding-left: 22px; color: var(--fraco); font-size: 15px; }
+.ljPassos li { margin: 3px 0; }
+.ljRodape { margin-top: auto; padding-top: 16px; }
+.ljRodape .btn.peq { margin: 4px 2px; }
+.ljRodape p { font-size: 13px; margin: 10px 0 0; }
+.ljCam { position: relative; background: #000; border-radius: 18px; overflow: hidden; aspect-ratio: 4/3; width: 100%; max-height: calc(100vh - 110px); }
+.ljCam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.ljCam .moldura { position: absolute; inset: 9% 29%; border: 4px dashed rgba(255,255,255,.55); border-radius: 50%; transition: border-color .2s; }
+.ljCam .moldura.ok { border-color: #4cc29c; border-style: solid; }
+.ljStatus { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 16px 18px; background: linear-gradient(transparent, rgba(0,0,0,.82)); color: #fff; text-align: center; font-weight: 800; font-size: clamp(20px, 2.4vw, 30px); }
+.ljFalha { position: absolute; inset: 0; background: rgba(11,35,66,.94); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; font-size: 20px; gap: 6px; }
+.ljFalha .btn { width: auto; padding: 14px 28px; background: var(--ouro); color: #0b2342; }
+.ljRes { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; cursor: pointer; padding: 20px; }
+.ljRes.ok { background: #0e633f; }
+.ljRes.aviso { background: #92400e; }
+.ljRes.erro { background: #961912; }
+.ljIco { font-size: 120px; line-height: 1; font-weight: 800; }
+.ljTit { font-size: 30px; font-weight: 700; opacity: .95; }
+.ljNome { font-size: 52px; font-weight: 800; line-height: 1.15; margin: 4px 0; }
+.ljTxt { font-size: 30px; }
+.ljHora { font-size: 96px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.ljTxt2 { font-size: 20px; opacity: .92; margin-top: 4px; }
+.ljImp { margin-top: 16px; display: inline-block; background: rgba(255,255,255,.18); border-radius: 12px; padding: 10px 20px; font-size: 24px; font-weight: 700; }
+.ljBarra { height: 6px; background: rgba(255,255,255,.25); border-radius: 6px; margin: 24px auto 0; max-width: 420px; overflow: hidden; }
+.ljBarra i { display: block; height: 100%; background: #fff; animation: ljEncolhe linear forwards; }
+@keyframes ljEncolhe { from { width: 100%; } to { width: 0; } }
+@media (max-width: 860px) { .ljFacial { grid-template-columns: 1fr; } .ljCam { order: -1; } }
+
+/* ---- comprovante impresso na impressora térmica (cupom) ----
+   Fica escondido na tela; só aparece na impressão quando o <body> tem a classe "cupomAtivo".
+   Preto puro, fonte monoespaçada e compacta (a térmica não imprime cinza). */
+#cupom { display: none; color: #000; background: #fff; font: 11.5px/1.32 Consolas, "Lucida Console", "Courier New", monospace; }
+#cupom.cp80 { width: 80mm; padding: 3mm 4mm 6mm; }
+#cupom.cp58 { width: 58mm; padding: 2mm 3mm 6mm; font-size: 9.5px; }
+#cupom.medir { display: block; position: fixed; left: -10000px; top: 0; }
+#cupom .cpT { text-align: center; font-weight: 700; font-size: 1.08em; }
+#cupom .cpSep { border-top: 1px dashed #000; margin: 1.6mm 0; }
+#cupom .cpHora { text-align: center; font-size: 2em; font-weight: 700; margin: 1mm 0; }
+#cupom .cpHash { word-break: normal; overflow-wrap: anywhere; }
+#cupom .cpC { text-align: center; }
+#cupom b { font-weight: 700; }
+@media print {
+  body.cupomAtivo { background: #fff !important; margin: 0 !important; }
+  body.cupomAtivo > *:not(#cupom) { display: none !important; }
+  body.cupomAtivo #cupom { display: block !important; position: static; }
+  body.cupomAtivo #cupom, body.cupomAtivo #cupom * { visibility: visible !important; color: #000 !important; background: transparent !important; }
+}
 </style>
+<!-- trocado em tempo de execução por imprimirCupom(): @page com a largura do papel (80 ou 58 mm) e a altura do cupom -->
+<style id="cupomPagina"></style>
 </head>
 <body>
 <div class="topo">
@@ -133,13 +192,14 @@ textarea { min-height: 80px; resize: vertical; }
   <button type="button" data-aba="solicitacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4"/></svg>Solicitações</button>
   <button type="button" data-aba="espelho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Meu mês</button>
 </nav>
+<div id="cupom" aria-hidden="true"></div>
 
 <script src="vendor/face-api.js" defer></script>
 <script>
 'use strict';
 /* ================= Farol Ponto — app do colaborador (Cem Por Um Sistemas) ================= */
 var API = 'https://cidvuirvojpsmukfxpll.supabase.co/functions/v1/farol';
-var VERSAO_PONTO = '1.2';
+var VERSAO_PONTO = '1.5';
 var S = { token: '', perfil: null, senhaLogin: '', hoje: null, aba: 'inicio', mes: '', stream: null, modelos: null, instalar: null };
 var NOMES = ['Entrada', 'Saída para o intervalo', 'Volta do intervalo', 'Saída'];
 var TIPOS = { folga: 'Troca de folga / folga compensatória', inclusao: 'Batida esquecida', atestado: 'Atestado médico', falta_justificada: 'Falta justificada', desconsiderar: 'Desconsiderar batida errada', abono: 'Abono', folga: 'Folga compensatória', ferias: 'Férias' };
@@ -180,13 +240,14 @@ function aparelho() { var u = navigator.userAgent; var m = /\(([^)]+)\)/.exec(u)
 /* ---------------- API ---------------- */
 function api(fn) {
   var args = Array.prototype.slice.call(arguments, 1);
-  if (fn !== 'pontoLogin') args.unshift(S.token);
+  if (/^loja/.test(fn)) { if (fn !== 'lojaAtivar') args.unshift(LOJA.token); } else if (fn !== 'pontoLogin') args.unshift(S.token);
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: 'ponto', fn: fn, args: args }) })
     .then(function (r) { return r.json(); }, function () { throw new Error('Sem conexão com a internet. O ponto precisa de internet para ser registrado.'); })
     .then(function (j) {
       if (!j || !j.ok) {
         var e = (j && j.erro) || 'Erro inesperado.';
         if (e === 'SESSAO_EXPIRADA') { sair(true); throw new Error('Sua sessão terminou. Entre de novo.'); }
+        if (e === 'APARELHO_INVALIDO') { LOJA.token = ''; guardar('farol_loja_token', null); telaLojaAtivar(); throw new Error('Este aparelho foi desativado pelo RH. Peça um código novo.'); }
         throw new Error(e);
       }
       return j.r;
@@ -201,13 +262,19 @@ function iniciar() {
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); S.instalar = e; var b = $('btInstalar'); if (b) b.style.display = 'block'; });
   $('btSair').onclick = function () { if (confirm('Sair do Farol Ponto neste aparelho?')) sair(); };
   Array.prototype.forEach.call(document.querySelectorAll('.abas button'), function (b) { b.onclick = function () { pararCamera(); irAba(b.dataset.aba); }; });
-  setInterval(function () { var r = $('relogio'); if (r) r.textContent = new Date().toLocaleTimeString('pt-BR'); }, 1000);
+  setInterval(function () {
+    var r = $('relogio'), agora = new Date(); if (r) r.textContent = agora.toLocaleTimeString('pt-BR');
+    var dt = $('ljData'); if (dt) dt.textContent = dataLonga(agora); // computador da loja fica aberto o dia todo: a data vira à meia-noite
+  }, 1000);
+  LOJA.token = ler('farol_loja_token');
   S.token = ler('farol_ponto_token');
+  if (LOJA.token && !emPrimeiroAcessoLoja()) { if (S.token) { S.token = ''; guardar('farol_ponto_token', null); } return lojaIniciar(); }
   if (!S.token) return telaLogin();
   api('pontoEu').then(function (p) { S.perfil = p; seguir(); }).catch(function (e) { if (S.token) telaErro(e.message, iniciar); });
 }
 function sair(silencioso) {
   pararCamera();
+  if (LOJA.token && emPrimeiroAcessoLoja()) { marcaPrimeiroAcessoLoja(false); if (!silencioso && S.token) api('pontoSair').catch(function () {}); S.token = ''; S.perfil = null; S.hoje = null; guardar('farol_ponto_token', null); return lojaIniciar(); }
   if (!silencioso && S.token) api('pontoSair').catch(function () {});
   S.token = ''; S.perfil = null; S.hoje = null; guardar('farol_ponto_token', null);
   telaLogin();
@@ -228,6 +295,7 @@ function seguir() {
   if (e === 'termo') return telaTermo();
   if (e === 'rosto') return telaCadastroRosto();
   if (e === 'pin') return telaCriarPin();
+  if (LOJA.token && emPrimeiroAcessoLoja()) return telaFimPrimeiroAcessoLoja();
   irAba('inicio');
 }
 function irAba(a) {
@@ -260,7 +328,11 @@ function telaLogin() {
     '<label for="lCpf">CPF</label><input id="lCpf" inputmode="numeric" autocomplete="username" placeholder="000.000.000-00">' +
     '<label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password">' +
     '<button class="btn" id="btEntrar">Entrar</button><div class="msg" id="mLogin"></div></div>' + blocoInstalar() +
-    '<p class="fraco" style="text-align:center">Esqueceu a senha? Peça ao RH da empresa uma senha nova.<br>Farol Ponto ' + VERSAO_PONTO + ' · Cem Por Um Sistemas</p>';
+    (LOJA.token ? '<button class="btn sec" id="btVoltarLoja" type="button">Voltar ao ponto da loja</button>' : '') +
+    '<p class="fraco" style="text-align:center">Esqueceu a senha? Peça ao RH da empresa uma senha nova.<br>Farol Ponto ' + VERSAO_PONTO + ' · Cem Por Um Sistemas' +
+    (LOJA.token ? '' : '<br><a href="#" id="lkLoja">Usar como ponto da loja (tablet da empresa)</a>') + '</p>';
+  if ($('btVoltarLoja')) $('btVoltarLoja').onclick = function () { marcaPrimeiroAcessoLoja(false); lojaIniciar(); };
+  if ($('lkLoja')) $('lkLoja').onclick = function (e) { e.preventDefault(); telaLojaAtivar(); };
   if (S.instalar) $('btInstalar').style.display = 'block';
   if ($('btInstalar')) $('btInstalar').onclick = function () { if (S.instalar) { S.instalar.prompt(); S.instalar = null; this.style.display = 'none'; } };
   var cpf = $('lCpf'); cpf.oninput = function () { cpf.value = mascaraCpf(cpf.value); };
@@ -364,15 +436,28 @@ function capturarComVida(amostras) {
   S.cancelar = false;
   var video = $('video');
   return Promise.all([carregarModelos(), abrirCamera(video)]).then(function () {
-    return new Promise(function (ok, falha) {
-      var viuA = false, viuB = false, coletados = [], inicio = Date.now();
+    return vidaNoVideo(video, amostras, { cancelado: function () { return S.cancelar; } });
+  });
+}
+/* a prova de vida em si, num <video> que JÁ está com a câmera ligada (o computador da loja reaproveita, sem desligar a câmera).
+   op: { cancelado(): true para parar · limite: ms até desistir (padrão 45 s) · msgTempo: texto ao estourar o limite ·
+         semRosto: ms sem ver rosto para desistir com o erro 'sem_rosto' (a pessoa foi embora) } */
+function vidaNoVideo(video, amostras, op) {
+  op = op || {};
+  return new Promise(function (ok, falha) {
+      var viuA = false, viuB = false, coletados = [], inicio = Date.now(), visto = Date.now();
       dica('Olhe para a câmera');
       (function passo() {
-        if (S.cancelar) return falha(new Error('cancelado'));
-        if (Date.now() - inicio > 45000) return falha(new Error('Não conseguimos confirmar o rosto. Procure um lugar com boa luz e tente de novo.'));
+        if (op.cancelado && op.cancelado()) return falha(new Error('cancelado'));
+        if (Date.now() - inicio > (op.limite || 45000)) return falha(new Error(op.msgTempo || 'Não conseguimos confirmar o rosto. Procure um lugar com boa luz e tente de novo.'));
         faceapi.detectSingleFace(video, opcoesDet()).withFaceLandmarks().then(function (r) {
           var mold = $('moldura');
-          if (!r) { if (mold) mold.classList.remove('ok'); dica('Coloque o rosto dentro do círculo'); return setTimeout(passo, 120); }
+          if (!r) {
+            if (mold) mold.classList.remove('ok');
+            if (op.semRosto && Date.now() - visto > op.semRosto) return falha(new Error('sem_rosto'));
+            dica('Coloque o rosto dentro do círculo'); return setTimeout(passo, 120);
+          }
+          visto = Date.now();
           if (mold) mold.classList.add('ok');
           var g = giro(r.landmarks);
           if (!viuA || !viuB) {
@@ -390,7 +475,6 @@ function capturarComVida(amostras) {
           });
         }).catch(function (e) { falha(e); });
       })();
-    });
   });
 }
 function telaCadastroRosto() {
@@ -455,16 +539,21 @@ function desenhaInicio() {
     '<div class="relogio" id="relogio">' + d.toLocaleTimeString('pt-BR') + '</div>' +
     '<div class="fraco" style="margin-top:6px">Olá, <b>' + esc(p.primeiro) + '</b> · Hoje: ' + esc(previstoTxt(h.previsto)) + (h.escala ? ' · ' + esc(h.escala) : '') + '</div>' +
     '<div class="chips">' + chips + '</div>' +
-    (antes ? '<div class="aviso" style="margin-top:12px">O seu ponto eletrônico começa em <b>' + br(p.inicioPonto) + '</b>. Até lá não é preciso bater.</div>'
+    (h.afastamento ? '<div class="aviso" style="margin-top:12px;font-size:15px">' + (h.afastamento.tipo === 'ferias' ? '🌴 Você está de <b>férias</b>' : 'Você está em <b>' + esc(h.afastamento.nome.toLowerCase()) + '</b>') + (h.afastamento.fim ? ' até <b>' + br(h.afastamento.fim) + '</b>' : '') + '. Não precisa bater o ponto' + (h.afastamento.tipo === 'ferias' ? ' — bom descanso!' : '.') + '</div>'
+      : antes ? '<div class="aviso" style="margin-top:12px">O seu ponto eletrônico começa em <b>' + br(p.inicioPonto) + '</b>. Até lá não é preciso bater.</div>'
       : !p.inicioPonto ? '<div class="aviso" style="margin-top:12px">O RH ainda não definiu a data de início do seu ponto.</div>'
       : '<button class="btn grande" id="btBater">Bater ponto<br><span style="font-size:15px;font-weight:600;opacity:.9">' + esc(h.proxima) + '</span></button>') +
     '<div class="msg" id="mBater"></div></div>' +
     (pend ? '<div class="cartao" style="border-color:rgba(180,35,24,.35)"><h2>⚠️ ' + pend + ' dia' + (pend > 1 ? 's' : '') + ' com pendência</h2>' +
       '<p class="fraco" style="margin:0 0 10px">Faltou batida ou o dia ficou sem ponto. Justifique para o gestor do RH analisar.</p>' +
       h.pendencias.slice(0, 3).map(linhaPendencia).join('') + (pend > 3 ? '<button class="btn sec" id="btVerPend">Ver todas</button>' : '') + '</div>' : '') +
-    blocoHoras(h.horas) + (instalado() ? '' : blocoInstalar());
+    (h.proximoAfastamento ? '<div class="cartao"><h2>' + (h.proximoAfastamento.tipo === 'ferias' ? '🌴 Próximas férias' : 'Próximo afastamento: ' + esc(h.proximoAfastamento.nome)) + '</h2><p style="margin:0">De <b>' + br(h.proximoAfastamento.inicio) + '</b>' + (h.proximoAfastamento.fim ? ' a <b>' + br(h.proximoAfastamento.fim) + '</b>' : '') + '.</p></div>' : '') +
+    (h.ciencia ? '<div class="cartao" style="border-color:var(--cor)"><h2>📋 Confira o espelho de ' + esc(mesTxt(h.ciencia.mes)) + '</h2><p class="fraco" style="margin:0 0 8px">O RH fechou o mês. Veja seus dias e horas e diga se está de acordo.</p><button class="btn sec" id="btCiencia" type="button">Ver e responder</button></div>' : '') +
+    blocoHoras(h.horas) + blocoLembretes() + (instalado() ? '' : blocoInstalar());
   if ($('btInstalar')) { if (S.instalar) $('btInstalar').style.display = 'block'; $('btInstalar').onclick = function () { if (S.instalar) { S.instalar.prompt(); S.instalar = null; this.style.display = 'none'; } }; }
   if ($('btBater')) $('btBater').onclick = telaBater;
+  if ($('btCiencia')) $('btCiencia').onclick = function () { S.mes = h.ciencia.mes; irAba('espelho'); };
+  ligarLembretes();
   if ($('btVerPend')) $('btVerPend').onclick = function () { irAba('pendencias'); };
   ligarPendencias();
   Array.prototype.forEach.call(document.querySelectorAll('.chip[data-id]'), function (c) { c.onclick = function () { abrirComprovante(c.dataset.id); }; });
@@ -518,8 +607,13 @@ function mostrarComprovante(c, novo) {
   $('tela').innerHTML = (novo ? '<div class="msg ok" style="display:block;text-align:center;font-size:17px;margin:0 0 12px">✓ Ponto registrado!</div>' : '') +
     '<div class="cartao" id="imprimir"><div class="comp"><h3 style="text-align:center">' + esc(c.titulo) + '</h3><div class="hora">' + esc(c.hora) + '</div>' +
     linhas.map(function (l) { return '<div class="lin"><span>' + esc(l[0]) + '</span><span>' + esc(l[1]) + '</span></div>'; }).join('') + '</div></div>' +
-    '<button class="btn sec" id="btImprimir">Salvar / imprimir comprovante</button><button class="btn" id="btVoltar">Voltar</button>';
+    (c.id ? '<button class="btn sec" id="btPdf">Baixar o comprovante em PDF</button>' : '') + '<button class="btn sec" id="btImprimir">Imprimir</button><button class="btn" id="btVoltar">Voltar</button><div class="msg" id="mPdf"></div>';
   $('btImprimir').onclick = function () { window.print(); };
+  if ($('btPdf')) $('btPdf').onclick = function () {
+    var bt = this; ocupado(bt, true, 'Gerando o PDF…');
+    api('pontoComprovantePdf', c.id).then(function (r) { ocupado(bt, false); baixarB64(r.base64, r.nome, 'application/pdf'); if (!r.assinado) mensagem('mPdf', 'PDF gerado. A assinatura digital entra assim que a CPUSIS instalar o certificado.', 'ok'); })
+      .catch(function (e) { ocupado(bt, false); mensagem('mPdf', e.message); });
+  };
   $('btVoltar').onclick = function () { irAba('inicio'); };
 }
 
@@ -713,8 +807,418 @@ function telaEspelho() {
           esc((d.batidas || []).map(function (b) { return b.hora; }).join(' ')) + '</td><td>' + horasDia(d.horas) + '</td><td>' + (d.status === 'futuro' ? '' : etq(d.status)) + '</td></tr>';
       }).join('') + '</table>';
     $('espCorpo').insertAdjacentHTML('afterbegin', blocoHoras(r.horas, r.horas && r.horas.regime === 'banco_horas' ? 'Banco de horas' : 'Horas do mês').replace('class="cartao"', 'class="cartao" style="margin:10px 0;background:var(--fundo)"'));
+    $('espCorpo').insertAdjacentHTML('afterbegin', blocoCiencia(r.ciencia));
+    ligarCiencia(r.ciencia);
     ligarPendencias();
   }).catch(function (e) { $('espCorpo').innerHTML = '<div class="msg erro">' + esc(e.message) + '</div>'; });
+}
+
+/* ---------------- lembretes no celular ---------------- */
+function suportaPush() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:'; }
+function chaveB64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); s += '==='.slice((s.length + 3) % 4); var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function blocoLembretes() {
+  return '<div class="cartao" id="cLembrete"><h3>🔔 Lembrete para bater o ponto</h3><p class="fraco" id="lbTxt" style="margin:0 0 8px">Se passar 10 minutos do horário da batida e você não tiver batido, o celular avisa.</p>' +
+    '<button class="btn sec oculto" id="btLembrete" type="button">Ligar os lembretes</button><div class="msg" id="mLembrete"></div></div>';
+}
+function ligarLembretes() {
+  var txt = $('lbTxt'), bt = $('btLembrete'); if (!txt || !bt) return;
+  if (!suportaPush()) {
+    if (ehIOS() && !instalado()) txt.innerHTML = 'No iPhone, os lembretes funcionam com o Farol Ponto na <b>tela de início</b> (veja abaixo como colocar). Depois abra o app pelo ícone e ligue aqui.';
+    else txt.textContent = 'Este navegador não recebe notificações. Use o Chrome (Android) ou o app na tela de início (iPhone).';
+    return;
+  }
+  navigator.serviceWorker.ready.then(function (reg) {
+    return reg.pushManager.getSubscription().then(function (sub) {
+      var desenha = function (ligado) {
+        bt.classList.remove('oculto'); bt.textContent = ligado ? 'Desligar os lembretes' : 'Ligar os lembretes';
+        txt.textContent = ligado ? 'Lembretes ligados neste aparelho: avisamos quando passar 10 minutos do horário e a batida não tiver sido registrada.' : 'Se passar 10 minutos do horário da batida e você não tiver batido, o celular avisa.';
+        bt.onclick = function () {
+          mensagem('mLembrete', '');
+          if (ligado) {
+            ocupado(bt, true);
+            reg.pushManager.getSubscription().then(function (s) { if (!s) return; var ep = s.endpoint; return s.unsubscribe().then(function () { return api('pontoPushCancelar', ep); }); })
+              .then(function () { ocupado(bt, false); desenha(false); }).catch(function (e) { ocupado(bt, false); mensagem('mLembrete', e.message); });
+            return;
+          }
+          ocupado(bt, true, 'Ligando…');
+          Notification.requestPermission().then(function (p) {
+            if (p !== 'granted') throw new Error('As notificações foram bloqueadas. Libere nas configurações do celular para o Farol Ponto.');
+            return api('pontoPushChave');
+          }).then(function (k) { return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chaveB64(k.publica) }); })
+            .then(function (s) { return api('pontoPushInscrever', s.toJSON(), aparelho()); })
+            .then(function () { ocupado(bt, false); desenha(true); mensagem('mLembrete', 'Pronto! Mandamos uma notificação de teste.', 'ok'); })
+            .catch(function (e) { ocupado(bt, false); mensagem('mLembrete', e.message); });
+        };
+      };
+      if (!sub) return desenha(false);
+      return api('pontoPushSituacao', sub.endpoint).then(function (r) { if (!r.disponivel) { txt.textContent = 'Os lembretes ainda não foram ativados pelo suporte.'; return; } desenha(r.ligado); });
+    });
+  }).catch(function () {});
+}
+
+/* ---------------- comprovante em PDF assinado ---------------- */
+function baixarB64(b64, nome, tipo) {
+  var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+
+/* ---------------- ciência do espelho ---------------- */
+function blocoCiencia(ci) {
+  if (!ci) return '';
+  if (ci.resposta) return '<div class="cartao" style="margin:10px 0;background:var(--fundo)"><b>' + (ci.resposta === 'concordo' ? '✓ Você confirmou que está de acordo' : '✗ Você informou que não concorda') + '</b> com o espelho deste mês em ' + esc(dataHora(ci.em)) + '.' +
+    (ci.motivo ? '<p class="fraco" style="margin:6px 0 0">' + esc(ci.motivo) + '</p>' : '') + '</div>';
+  return '<div class="cartao" style="margin:10px 0;border-color:var(--cor)"><h3 style="margin-top:0">📋 O RH fechou este mês</h3><p class="fraco" style="margin:0 0 8px">Confira os dias e as horas abaixo e diga se está de acordo. Sua resposta fica registrada e não pode ser mudada.</p>' +
+    '<button class="btn" id="btConcordo" type="button">Estou de acordo</button><button class="btn sec" id="btDiscordo" type="button">Não concordo</button>' +
+    '<div id="discBox" class="oculto"><label for="discMot">Com o que você não concorda?</label><textarea id="discMot" rows="3" maxlength="500" placeholder="Ex.: dia 12 eu trabalhei até 18h, falta a saída"></textarea><button class="btn" id="btDiscEnviar" type="button">Enviar</button></div>' +
+    '<div class="msg" id="mCiencia"></div></div>';
+}
+function ligarCiencia(ci) {
+  if (!ci || ci.resposta || !$('btConcordo')) return;
+  var enviar = function (r, mot, bt) {
+    ocupado(bt, true, 'Enviando…');
+    api('pontoCiencia', ci.mes, r, mot).then(function () { telaEspelho(); }).catch(function (e) { ocupado(bt, false); mensagem('mCiencia', e.message); });
+  };
+  $('btConcordo').onclick = function () { if (confirm('Confirmar que está de acordo com o espelho de ' + mesTxt(ci.mes) + '?')) enviar('concordo', '', this); };
+  $('btDiscordo').onclick = function () { $('discBox').classList.remove('oculto'); $('discMot').focus(); };
+  $('btDiscEnviar').onclick = function () { var m = $('discMot').value.trim(); if (m.length < 10) return mensagem('mCiencia', 'Explique com o que você não concorda (pelo menos uma frase).'); enviar('discordo', m, this); };
+}
+
+/* ---------------- tablet da loja (quiosque) ---------------- */
+var LOJA = { token: '', info: null, cpf: '', volta: 0 };
+function emPrimeiroAcessoLoja() { try { return sessionStorage.getItem('farol_loja_primeiro') === '1'; } catch (e) { return false; } }
+function marcaPrimeiroAcessoLoja(sim) { try { if (sim) sessionStorage.setItem('farol_loja_primeiro', '1'); else sessionStorage.removeItem('farol_loja_primeiro'); } catch (e) {} }
+function telaLojaAtivar() {
+  cabecalho(false);
+  $('tela').innerHTML = '<div class="cartao"><h1>Ponto da loja</h1><p class="fraco">Use este tablet como ponto da empresa: os colaboradores batem com o CPF e o rosto (ou o PIN). ' +
+    'Peça ao RH para clicar em <b>Tablet da loja → Autorizar um aparelho</b> no portal e digite aqui o código de 8 números.</p>' +
+    '<label for="ljCod">Código do RH</label><input id="ljCod" inputmode="numeric" maxlength="9" placeholder="0000 0000" style="font-size:26px;letter-spacing:4px;text-align:center">' +
+    '<button class="btn" id="btLjAtivar">Ativar este aparelho</button><button class="btn sec" id="btLjVoltar">Voltar</button><div class="msg" id="mLoja"></div></div>';
+  var cod = $('ljCod'); cod.oninput = function () { var v = cod.value.replace(/\D/g, '').slice(0, 8); cod.value = v.length > 4 ? v.slice(0, 4) + ' ' + v.slice(4) : v; };
+  $('btLjVoltar').onclick = telaLogin;
+  $('btLjAtivar').onclick = function () {
+    var bt = this; ocupado(bt, true, 'Ativando…');
+    api('lojaAtivar', cod.value.replace(/\D/g, '')).then(function (r) { LOJA.token = r.token; guardar('farol_loja_token', r.token); lojaIniciar(); })
+      .catch(function (e) { ocupado(bt, false); mensagem('mLoja', e.message); });
+  };
+}
+function lojaIniciar() {
+  sairFacial(); pararCamera(); clearTimeout(LOJA.volta);
+  $('btSair').classList.add('oculto'); $('abas').classList.add('oculto');
+  $('tela').innerHTML = '<div class="carregando"><div class="girar"></div></div>';
+  // modo do aparelho (definido pelo RH no portal): 'cpf' = tablet com teclado de CPF; 'facial' = computador com webcam, reconhece sozinho
+  api('lojaInfo').then(function (i) { i.modo = i.modo || 'cpf'; LOJA.info = i; $('topoEmpresa').textContent = i.empresa + ' · ' + i.nome; lojaTelaInicial(); })
+    .catch(function (e) { telaErro(e.message, lojaIniciar); });
+}
+function modoFacial() { return !!(LOJA.info && LOJA.info.modo === 'facial'); }
+// tela de espera do aparelho: reconhecimento facial automático (computador) ou teclado de CPF (tablet)
+function lojaTelaInicial() { if (modoFacial()) return telaLojaFacial(); telaLojaCpf(); }
+function lojaVoltaEm(seg) { clearTimeout(LOJA.volta); LOJA.volta = setTimeout(function () { pararCamera(); lojaTelaInicial(); }, seg * 1000); }
+function lojaDesativar(e) {
+  if (e) e.preventDefault();
+  if (!confirm('Tirar este aparelho do ponto da loja? Para usar de novo, o RH precisa gerar outro código.')) return;
+  sairFacial(); LOJA.token = ''; guardar('farol_loja_token', null); telaLogin();
+}
+function telaLojaCpf() {
+  sairFacial(); pararCamera(); clearTimeout(LOJA.volta); LOJA.cpf = '';
+  var d = new Date(), facial = modoFacial();
+  $('tela').innerHTML = '<div class="cartao" style="text-align:center"><div class="fraco">' + esc(d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })) + '</div>' +
+    '<div class="relogio" id="relogio" style="font-size:60px">' + d.toLocaleTimeString('pt-BR') + '</div>' +
+    '<p style="margin:14px 0 4px;font-weight:700">Digite o seu CPF</p><div id="ljCpf" style="font-size:30px;font-weight:800;letter-spacing:2px;min-height:40px;font-variant-numeric:tabular-nums">&nbsp;</div>' +
+    '<div class="pin" id="ljTec">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'apagar', '0', 'ok'].map(function (k) { return '<button type="button" data-k="' + k + '">' + (k === 'apagar' ? '⌫' : k === 'ok' ? '✓' : k) + '</button>'; }).join('') + '</div>' +
+    '<div class="msg" id="mLoja"></div>' +
+    (facial ? '<button class="btn sec" id="btLjFacial" type="button">Voltar ao reconhecimento facial</button>' : '') + '</div>' +
+    '<p class="fraco" style="text-align:center;font-size:13px"><button class="btn peq sec" id="btLjPrim" type="button" style="width:auto;display:inline-block">Primeiro acesso (cadastrar rosto ou PIN)</button><br><br>' +
+    'Farol Ponto ' + VERSAO_PONTO + ' · ponto da loja · <a href="#" id="lkLjDesat">desativar este aparelho</a></p>';
+  // no computador com reconhecimento facial, o teclado de CPF é só a alternativa: sem uso por 1 minuto, volta para a câmera
+  if (facial) { $('btLjFacial').onclick = telaLojaFacial; lojaVoltaEm(60); }
+  var vis = function () { $('ljCpf').innerHTML = LOJA.cpf ? esc(mascaraCpf(LOJA.cpf)) : '&nbsp;'; };
+  Array.prototype.forEach.call($('ljTec').querySelectorAll('button'), function (b) {
+    b.onclick = function () {
+      var k = b.dataset.k; mensagem('mLoja', '');
+      if (facial) lojaVoltaEm(60);
+      if (k === 'apagar') LOJA.cpf = LOJA.cpf.slice(0, -1);
+      else if (k === 'ok') { if (LOJA.cpf.length === 11) lojaIdentificar(); else mensagem('mLoja', 'Digite os 11 números do CPF.'); return; }
+      else if (LOJA.cpf.length < 11) { LOJA.cpf += k; if (LOJA.cpf.length === 11) { vis(); return lojaIdentificar(); } }
+      vis();
+    };
+  });
+  $('btLjPrim').onclick = function () { clearTimeout(LOJA.volta); marcaPrimeiroAcessoLoja(true); telaLogin(); };
+  $('lkLjDesat').onclick = lojaDesativar;
+}
+function lojaIdentificar() {
+  mensagem('mLoja', 'Procurando…', 'ok');
+  api('lojaIdentificar', LOJA.cpf).then(function (r) {
+    if (r.aviso) { mensagem('mLoja', r.aviso, 'ok'); LOJA.cpf = ''; return lojaVoltaEm(6); }
+    if (!r.pronto) { mensagem('mLoja', r.primeiro + ', falta o seu primeiro acesso: toque em "Primeiro acesso" abaixo (ou faça no seu celular).'); LOJA.cpf = ''; return lojaVoltaEm(10); }
+    telaLojaConfirmar(r);
+  }).catch(function (e) { mensagem('mLoja', e.message); LOJA.cpf = ''; var v = $('ljCpf'); if (v) v.innerHTML = '&nbsp;'; });
+}
+function telaLojaConfirmar(r) {
+  var cpf = LOJA.cpf, local = pegarLocal();
+  lojaVoltaEm(75);
+  var enviar = function (dados) {
+    return local.then(function (l) { if (l) { dados.lat = l.lat; dados.lng = l.lng; dados.precisao = l.precisao; } dados.aparelho = aparelho(); return api('lojaBater', cpf, dados); })
+      .then(function (c) { if (navigator.vibrate) navigator.vibrate(120); telaLojaOk(r, c); });
+  };
+  if (r.metodo === 'pin') {
+    $('tela').innerHTML = '<div class="cartao"><h2>Olá, ' + esc(r.primeiro) + ' · ' + esc(r.proxima) + '</h2><p class="fraco">Digite o seu PIN.</p><div id="tecBater"></div><div class="msg" id="mCam"></div>' +
+      '<button class="btn sec" id="btCancelarCam">Não sou eu / voltar</button></div>';
+    $('btCancelarCam').onclick = lojaTelaInicial;
+    var t = tecladoPin('tecBater', 6, function (v) { mensagem('mCam', 'Registrando…', 'ok'); enviar({ pin: v }).catch(function (e) { t.limpar(); mensagem('mCam', e.message); }); });
+    return;
+  }
+  $('tela').innerHTML = blocoCamera('Olá, ' + esc(r.primeiro) + ' · ' + esc(r.proxima), 'Olhe para a câmera, vire o rosto devagar para um lado, para o outro e olhe de frente.');
+  $('btCancelarCam').textContent = 'Não sou eu / voltar';
+  $('btCancelarCam').onclick = function () { pararCamera(); lojaTelaInicial(); };
+  capturarComVida(1).then(function (x) { pararCamera(); dica('Registrando…'); return enviar({ rosto: x.descritores[0], prova_vida: x.provaVida }); })
+    .catch(function (e) {
+      pararCamera(); if (e.message === 'cancelado') return;
+      mensagem('mCam', e.message);
+      var b = $('btCancelarCam'); if (!b) return; b.textContent = 'Tentar de novo'; b.className = 'btn'; b.onclick = function () { telaLojaConfirmar(r); };
+      var v = document.createElement('button'); v.className = 'btn sec'; v.textContent = 'Voltar'; v.onclick = lojaTelaInicial; b.after(v);
+    });
+}
+function telaLojaOk(r, c) {
+  var imp = !!(LOJA.info && LOJA.info.imprimir), cpf = LOJA.cpf;
+  $('tela').innerHTML = '<div class="cartao" style="text-align:center"><div style="font-size:64px;line-height:1">✓</div><h1 style="margin:6px 0">Ponto registrado</h1>' +
+    '<p style="font-size:20px;margin:0">' + esc(r.primeiro) + ' · <b>' + esc(r.proxima) + '</b></p><div class="relogio" style="font-size:44px;margin:10px 0">' + esc(c.hora) + '</div>' +
+    '<p class="fraco" style="margin:0">' + esc(c.data) + ' · NSR ' + esc(c.nsr) + '<br>' +
+    (imp ? '<b>Retire o comprovante impresso.</b> Ele também fica no seu app.' : 'O comprovante fica no seu app (toque na batida para ver ou baixar o PDF).') + '</p>' +
+    '<button class="btn" id="btLjPronto" style="margin-top:14px">Pronto</button></div>';
+  $('btLjPronto').onclick = lojaTelaInicial;
+  lojaVoltaEm(8);
+  // imprime depois de a tela de sucesso aparecer (o que faltar no comprovante vem dos dados do aparelho)
+  if (imp) setTimeout(function () { imprimirCupom(Object.assign({ batida: r.proxima, trabalhador: r.nome || r.primeiro, cpf: cpf }, c), LOJA.info); }, 300);
+}
+
+/* ---------------- computador da loja com webcam: reconhecimento facial automático ----------------
+   A tela fica aberta o dia todo. A câmera fica ligada sem parar; a cada ~350 ms procuramos um rosto.
+   Rosto grande e no meio por ~0,8 s → prova de vida (virar o rosto) → api('lojaReconhecer') → resultado em
+   destaque por alguns segundos → volta a esperar. O servidor é quem descobre QUEM é (compara com os rostos cadastrados). */
+var FACIAL = { ativo: false, ger: 0, video: null, stream: null, timer: 0, retentar: 0, ocupado: false, desde: 0, liberaEm: 0, wake: null, local: null, localEm: 0, infoEm: 0, audio: null };
+function dataLonga(d) { return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }); }
+// "ger" (geração) muda a cada vez que a tela é aberta ou fechada: laços e respostas atrasadas de uma tela antiga se desligam sozinhos
+function facialVivo(ger) { return FACIAL.ativo && FACIAL.ger === ger && !!FACIAL.video && document.body.contains(FACIAL.video); }
+function sairFacial() {
+  var estava = FACIAL.ativo || FACIAL.stream;
+  FACIAL.ativo = false; FACIAL.ger++; FACIAL.ocupado = false; FACIAL.desde = 0;
+  clearTimeout(FACIAL.timer); clearTimeout(FACIAL.retentar);
+  if (FACIAL.wake) { try { FACIAL.wake.release().catch(function () {}); } catch (e) {} FACIAL.wake = null; }
+  // desliga só a câmera que ESTA tela abriu (outra tela pode já ter aberto a dela)
+  if (FACIAL.stream) { FACIAL.stream.getTracks().forEach(function (t) { t.stop(); }); if (S.stream === FACIAL.stream) S.stream = null; FACIAL.stream = null; }
+  var o = $('ljRes'); if (o) o.remove();
+  document.body.classList.remove('quiosque');
+  FACIAL.video = null;
+  return estava;
+}
+// mantém a tela do computador ligada (o Windows não apaga o monitor); o navegador solta a trava quando a aba some, então pedimos de novo
+function pedirTelaLigada() {
+  if (!FACIAL.ativo || FACIAL.wake || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  navigator.wakeLock.request('screen').then(function (w) {
+    if (!FACIAL.ativo) { w.release().catch(function () {}); return; }
+    FACIAL.wake = w; w.addEventListener('release', function () { if (FACIAL.wake === w) FACIAL.wake = null; });
+  }).catch(function () {});
+}
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pedirTelaLigada(); });
+function atualizarLocal() { FACIAL.localEm = Date.now(); pegarLocal().then(function (l) { if (l) FACIAL.local = l; }); }
+// a cada 30 min relê os dados do aparelho (se o RH mudou o modo para CPF, a tela troca sozinha)
+function atualizarInfoLoja() {
+  FACIAL.infoEm = Date.now();
+  api('lojaInfo').then(function (i) {
+    i.modo = i.modo || 'cpf'; LOJA.info = i; $('topoEmpresa').textContent = i.empresa + ' · ' + i.nome;
+    if (!modoFacial() && FACIAL.ativo && !FACIAL.ocupado) telaLojaCpf();
+  }).catch(function () {});
+}
+// bipe curto (o atalho abre o Chrome com --autoplay-policy=no-user-gesture-required para o som sair sem clique)
+function bip(ok) {
+  try {
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    var a = FACIAL.audio || (FACIAL.audio = new C()), o = a.createOscillator(), g = a.createGain();
+    o.frequency.value = ok ? 880 : 220; g.gain.value = 0.08; o.connect(g); g.connect(a.destination);
+    o.start(); o.stop(a.currentTime + (ok ? 0.18 : 0.4));
+  } catch (e) {}
+}
+function telaLojaFacial() {
+  sairFacial(); pararCamera(); clearTimeout(LOJA.volta); LOJA.cpf = '';
+  var ger = ++FACIAL.ger, i = LOJA.info || {}, d = new Date();
+  FACIAL.ativo = true; FACIAL.ocupado = false; FACIAL.desde = 0; FACIAL.liberaEm = 0; FACIAL.infoEm = Date.now();
+  document.body.classList.add('quiosque');
+  $('btSair').classList.add('oculto'); $('abas').classList.add('oculto');
+  $('tela').innerHTML = '<div class="ljFacial">' +
+    '<div class="cartao ljPainel">' +
+      '<div class="fraco ljData" id="ljData">' + esc(dataLonga(d)) + '</div>' +
+      '<div class="relogio ljRelogio" id="relogio">' + d.toLocaleTimeString('pt-BR') + '</div>' +
+      '<div class="ljEmpresa">' + esc(i.empresa || '') + '</div><div class="fraco">' + esc(i.nome || '') + '</div>' +
+      '<ol class="ljPassos"><li>Fique de frente para a câmera, perto da tela.</li><li>Vire o rosto devagar para um lado, para o outro e olhe de frente.</li>' +
+        '<li>Pronto: o ponto é registrado' + (i.imprimir ? ' e o comprovante sai na impressora' : '') + '.</li></ol>' +
+      '<div class="ljRodape"><button class="btn peq sec" id="btLjCpf" type="button">Bater com CPF</button> <button class="btn peq sec" id="btLjPrim" type="button">Primeiro acesso</button>' +
+        '<p class="fraco">Farol Ponto ' + VERSAO_PONTO + ' · reconhecimento facial · <a href="#" id="lkLjDesat">desativar este aparelho</a></p></div>' +
+    '</div>' +
+    '<div class="ljCam" id="ljCam"><video id="ljVideo" autoplay muted playsinline></video><div class="moldura" id="moldura"></div>' +
+      '<div class="ljStatus" id="dica">Ligando a câmera…</div><div class="ljFalha oculto" id="ljFalha"></div></div>' +
+  '</div>';
+  $('btLjCpf').onclick = function () { telaLojaCpf(); }; // telaLojaCpf desliga a câmera daqui
+  $('btLjPrim').onclick = function () { sairFacial(); marcaPrimeiroAcessoLoja(true); telaLogin(); };
+  $('lkLjDesat').onclick = lojaDesativar;
+  var video = FACIAL.video = $('ljVideo');
+  abrirCamera(video).then(function () {
+    var st = video.srcObject;
+    if (!facialVivo(ger)) { if (st) st.getTracks().forEach(function (t) { t.stop(); }); if (S.stream === st) S.stream = null; return; }
+    FACIAL.stream = st;
+    // webcam USB desconectada (ou tomada por outro programa) no meio do dia
+    st.getVideoTracks().forEach(function (t) { t.onended = function () { if (facialVivo(ger)) facialFalha({ message: 'A câmera foi desconectada. Confira o cabo USB da webcam.' }, ger); }; });
+    pedirTelaLigada(); atualizarLocal();
+    dica('Carregando o reconhecimento facial…');
+    return carregarModelos().then(function () { if (!facialVivo(ger)) return; dica('Olhe para a câmera para bater o ponto'); facialCiclo(ger); });
+  }).catch(function (e) { if (facialVivo(ger)) facialFalha(e, ger); });
+}
+// câmera negada/ausente/ocupada: mensagem clara, botão "Tentar de novo" e nova tentativa sozinha em 30 s (ninguém fica cuidando do computador)
+function facialFalha(e, ger) {
+  var n = e && e.name, txt = (e && e.message) || 'Não foi possível ligar a câmera.';
+  if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') txt = 'A câmera está sendo usada por outro programa (feche Teams, Zoom, WhatsApp…) ou foi desconectada.';
+  else if (n === 'OverconstrainedError') txt = 'A webcam deste computador não foi aceita. Ligue outra webcam USB.';
+  if (FACIAL.stream) { FACIAL.stream.getTracks().forEach(function (t) { t.stop(); }); if (S.stream === FACIAL.stream) S.stream = null; FACIAL.stream = null; }
+  clearTimeout(FACIAL.timer);
+  dica('Câmera indisponível');
+  var f = $('ljFalha'); if (!f) return;
+  f.innerHTML = '<div style="font-size:54px;line-height:1">!</div><b style="font-size:24px">Não foi possível usar a câmera</b><div>' + esc(txt) + '</div>' +
+    '<div style="font-size:15px;opacity:.85">Enquanto isso, use o botão <b>Bater com CPF</b>. Tentamos de novo sozinhos em 30 segundos.</div>' +
+    '<button class="btn" id="btLjTentar" type="button">Tentar de novo</button>';
+  f.classList.remove('oculto');
+  $('btLjTentar').onclick = telaLojaFacial;
+  clearTimeout(FACIAL.retentar);
+  FACIAL.retentar = setTimeout(function () { if (FACIAL.ger === ger && FACIAL.ativo && $('ljFalha')) telaLojaFacial(); }, 30000);
+}
+// laço de espera: procura um rosto grande o bastante e no meio da imagem, parado por ~0,8 s
+function facialCiclo(ger) {
+  clearTimeout(FACIAL.timer);
+  if (!facialVivo(ger)) { if (FACIAL.ativo && FACIAL.ger === ger) sairFacial(); return; } // a tela foi trocada por outra
+  var prox = function (ms) { FACIAL.timer = setTimeout(function () { facialCiclo(ger); }, ms || 350); };
+  if (FACIAL.ocupado) return prox(); // prova de vida, envio ou resultado na tela
+  var agora = Date.now();
+  if (agora < FACIAL.liberaEm) { dica('Aguarde um instante…'); return prox(); } // pausa depois de cada tentativa
+  if (agora - FACIAL.infoEm > 30 * 60000) atualizarInfoLoja();
+  if (agora - FACIAL.localEm > 10 * 60000) atualizarLocal();
+  var v = FACIAL.video;
+  if (!v.videoWidth || v.readyState < 2) return prox();
+  faceapi.detectSingleFace(v, opcoesDet()).then(function (det) {
+    if (!facialVivo(ger) || FACIAL.ocupado) return prox();
+    var msg = 'Olhe para a câmera para bater o ponto', bom = false;
+    if (det && det.box) {
+      var b = det.box, w = v.videoWidth, h = v.videoHeight, cx = (b.x + b.width / 2) / w, cy = (b.y + b.height / 2) / h;
+      if (b.width / w < 0.16) msg = 'Chegue mais perto da câmera';
+      else if (Math.abs(cx - 0.5) > 0.2 || Math.abs(cy - 0.5) > 0.25) msg = 'Fique no meio da imagem';
+      else { bom = true; msg = 'Segure assim…'; }
+    }
+    var m = $('moldura'); if (m) m.classList.toggle('ok', bom);
+    dica(msg);
+    if (!bom) { FACIAL.desde = 0; return prox(); }
+    if (!FACIAL.desde) FACIAL.desde = Date.now();
+    if (Date.now() - FACIAL.desde < 800) return prox(200);
+    FACIAL.desde = 0; FACIAL.ocupado = true;
+    facialTentativa(ger);
+    prox();
+  }).catch(function () { prox(1000); });
+}
+function facialTentativa(ger) {
+  var v = FACIAL.video;
+  vidaNoVideo(v, 1, { limite: 20000, semRosto: 2500, cancelado: function () { return !facialVivo(ger); },
+    msgTempo: 'Não deu para confirmar o rosto. Vire devagar para um lado, para o outro e olhe de frente.' })
+    .then(function (r) {
+      dica('Conferindo…');
+      var dados = { rosto: r.descritores[0], prova_vida: r.provaVida, aparelho: aparelho() };
+      if (FACIAL.local) { dados.lat = FACIAL.local.lat; dados.lng = FACIAL.local.lng; dados.precisao = FACIAL.local.precisao; }
+      return api('lojaReconhecer', dados);
+    })
+    .then(function (res) { if (!facialVivo(ger)) return; FACIAL.liberaEm = Date.now() + 4000; facialResultado(res || {}, ger); })
+    .catch(function (e) {
+      if (!facialVivo(ger)) return;
+      if (e.message === 'cancelado') { FACIAL.ocupado = false; return; }
+      // a pessoa saiu da frente no meio da prova de vida: volta a esperar sem alarde
+      if (e.message === 'sem_rosto') { FACIAL.liberaEm = Date.now() + 1000; FACIAL.ocupado = false; return; }
+      FACIAL.liberaEm = Date.now() + 4000;
+      bip(false);
+      facialMostra('erro', '<div class="ljIco">✕</div><div class="ljTxt">' + esc(e.message) + '</div><div class="ljTxt2">Tente de novo ou use o botão "Bater com CPF".</div>', 3000, ger);
+    });
+}
+function facialResultado(res, ger) {
+  if (res.repetida) {
+    return facialMostra('aviso', '<div class="ljIco">✓</div><div class="ljNome">' + esc(res.primeiro || '') + '</div><div class="ljTxt">Já registrado às <b>' + esc(String(res.hora || '').slice(0, 5)) + '</b></div>' +
+      '<div class="ljTxt2">Não é preciso bater de novo agora.</div>', 5000, ger);
+  }
+  if (res.aviso) return facialMostra('aviso', '<div class="ljIco">!</div><div class="ljNome">' + esc(res.primeiro || '') + '</div><div class="ljTxt">' + esc(res.aviso) + '</div>', 5000, ger);
+  var c = res.comprovante || {}, info = LOJA.info || {};
+  var imp = res.imprimir != null ? !!res.imprimir : !!info.imprimir;
+  bip(true);
+  facialMostra('ok', '<div class="ljIco">✓</div><div class="ljTit">Ponto registrado</div><div class="ljNome">' + esc(res.nome || res.primeiro || '') + '</div>' +
+    (res.batida ? '<div class="ljTxt">' + esc(res.batida) + '</div>' : '') + '<div class="ljHora">' + esc(c.hora || '') + '</div>' +
+    '<div class="ljTxt2">' + esc(c.data || '') + (c.nsr ? ' · NSR ' + esc(c.nsr) : '') + '</div>' +
+    (imp ? '<div class="ljImp">Retire o comprovante impresso</div>' : '<div class="ljTxt2">O comprovante fica no app Farol Ponto.</div>'), 5000, ger);
+  // imprime mesmo que a tela mude: a batida já foi gravada e o trabalhador tem direito ao comprovante
+  if (imp) setTimeout(function () { imprimirCupom(Object.assign({ batida: res.batida, trabalhador: res.nome }, c), Object.assign({}, info, { papel: res.papel || info.papel })); }, 300);
+}
+// resultado em destaque (tela inteira colorida) por "ms"; um toque fecha antes
+function facialMostra(tipo, html, ms, ger) {
+  var o = $('ljRes'); if (o) o.remove();
+  o = document.createElement('div'); o.id = 'ljRes'; o.className = 'ljRes ' + tipo;
+  o.innerHTML = '<div>' + html + '<div class="ljBarra"><i style="animation-duration:' + ms + 'ms"></i></div></div>';
+  document.body.appendChild(o);
+  var t, fim = function () {
+    clearTimeout(t); if (o.parentNode) o.remove();
+    if (FACIAL.ger !== ger) return;
+    FACIAL.ocupado = false; FACIAL.desde = 0;
+    dica(Date.now() < FACIAL.liberaEm ? 'Aguarde um instante…' : 'Olhe para a câmera para bater o ponto');
+  };
+  t = setTimeout(fim, ms);
+  o.onclick = fim;
+}
+
+/* ---------------- comprovante impresso (impressora térmica 80 mm ou 58 mm) ----------------
+   Comprovante de Registro de Ponto do Trabalhador do REP-P (Portaria MTP 671/2021).
+   Monta o #cupom (escondido na tela), troca o <style id="cupomPagina"> pelo tamanho do papel e chama window.print();
+   o CSS @media print com body.cupomAtivo esconde todo o resto e deixa só o cupom.
+   IMPORTANTE: com o Chrome aberto com --kiosk-printing (atalho "Abrir Farol Ponto.bat") a impressão sai DIRETO na
+   impressora padrão do Windows, sem janela. Sem essa opção, o Chrome mostra a janela de impressão normal. */
+function imprimirCupom(c, info) {
+  c = c || {}; info = info || {};
+  var papel = String(info.papel || '80') === '58' ? 58 : 80;
+  var cp = $('cupom'); if (!cp) { cp = document.createElement('div'); cp.id = 'cupom'; document.body.appendChild(cp); }
+  var lin = function (rot, val) { return val ? '<div><b>' + rot + ':</b> ' + esc(val) + '</div>' : ''; };
+  var metodo = c.metodo === 'pin' ? 'PIN' : c.metodo ? 'Reconhecimento facial' : '';
+  var hash = String(c.hash || '').replace(/(.{8})/g, '$1 ').trim(); // em blocos de 8 para quebrar a linha e facilitar a conferência
+  var inpi = c.registro_inpi || info.inpi || '';
+  var app = location.origin + location.pathname;
+  cp.className = 'cp' + papel;
+  cp.innerHTML =
+    '<div class="cpT">COMPROVANTE DE REGISTRO DE PONTO DO TRABALHADOR</div><div class="cpSep"></div>' +
+    lin('Empregador', c.empregador || info.razao || info.empresa) + lin('CNPJ', c.cnpj || info.cnpj) + lin('CEI/CAEPF/CNO', c.cei_caepf_cno) + lin('Local', c.local || info.local) +
+    '<div class="cpSep"></div>' + lin('Trabalhador', c.trabalhador) + lin('CPF', c.cpf ? mascaraCpf(String(c.cpf)) : '') +
+    '<div class="cpSep"></div>' + lin('Data e hora da marcação', c.data) + '<div class="cpHora">' + esc(c.hora || '') + '</div>' + lin('Marcação', c.batida) + lin('NSR', c.nsr) +
+    '<div class="cpSep"></div><div><b>REP-P · INPI ' + esc(inpi || 'em registro') + '</b></div>' +
+    '<div>Farol Ponto ' + esc(VERSAO_PONTO) + (metodo ? ' · ' + esc(metodo) : '') + (c.origem ? ' · ' + esc(c.origem) : '') + '</div>' +
+    (hash ? '<div><b>Código hash (SHA-256):</b></div><div class="cpHash">' + esc(hash) + '</div>' : '') +
+    '<div class="cpSep"></div><div class="cpC">Consulte suas batidas no app Farol Ponto</div><div class="cpC cpHash">' + esc(app) + '</div>';
+  // mede a altura do cupom já na largura do papel e pede uma "página" desse tamanho (sem metro de papel em branco)
+  cp.classList.add('medir'); var alt = cp.offsetHeight; cp.classList.remove('medir');
+  var mm = Math.max(60, Math.ceil(alt * 25.4 / 96) + 4);
+  var pg = $('cupomPagina'); if (!pg) { pg = document.createElement('style'); pg.id = 'cupomPagina'; document.head.appendChild(pg); }
+  pg.textContent = '@page { size: ' + papel + 'mm ' + mm + 'mm; margin: 0; }';
+  document.body.classList.add('cupomAtivo');
+  var limpo = false, limpar = function () {
+    if (limpo) return; limpo = true;
+    document.body.classList.remove('cupomAtivo'); pg.textContent = ''; window.removeEventListener('afterprint', limpar);
+  };
+  window.addEventListener('afterprint', limpar);
+  try { window.print(); } catch (e) {}
+  setTimeout(limpar, 1500); // segurança: o window.print() do Chrome só volta depois de mandar para a impressora
+}
+function telaFimPrimeiroAcessoLoja() {
+  $('tela').innerHTML = '<div class="cartao" style="text-align:center"><div style="font-size:54px;line-height:1">✓</div><h1>Primeiro acesso concluído</h1><p class="fraco">Agora você já pode bater o ponto aqui no tablet com o seu CPF.</p>' +
+    '<button class="btn" id="btLjVoltarPonto">Voltar ao ponto da loja</button></div>';
+  var voltar = function () { clearTimeout(LOJA.volta); marcaPrimeiroAcessoLoja(false); if (S.token) api('pontoSair').catch(function () {}); S.token = ''; S.perfil = null; S.hoje = null; guardar('farol_ponto_token', null); lojaIniciar(); };
+  $('btLjVoltarPonto').onclick = voltar;
+  clearTimeout(LOJA.volta); LOJA.volta = setTimeout(voltar, 20000);
 }
 
 iniciar();
