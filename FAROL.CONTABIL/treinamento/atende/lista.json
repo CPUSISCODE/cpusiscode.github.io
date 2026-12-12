@@ -54,5 +54,53 @@
   "t": "Relatórios do atendimento",
   "d": "Atendimentos, tempo de espera e de resposta, números de cada atendente, horários e clientes, com planilha.",
   "s": 67
+ },
+ {
+  "id": "atende-08-etiquetas-contatos",
+  "g": "atender",
+  "n": 8,
+  "t": "Etiquetas e contatos",
+  "d": "Criar e marcar etiquetas, filtrar a lista e abrir a tela de contatos e grupos.",
+  "s": 78
+ },
+ {
+  "id": "atende-09-quadro-avisos",
+  "g": "atender",
+  "n": 9,
+  "t": "Quadro e avisos de atendimento",
+  "d": "Ver os atendimentos em colunas, assumir arrastando e escolher o som e o aviso na tela.",
+  "s": 70
+ },
+ {
+  "id": "atende-10-na-conversa",
+  "g": "atender",
+  "n": 10,
+  "t": "Na conversa: entrada, risquinhos e responder",
+  "d": "A mensagem de entrada, os risquinhos de entregue e lida, responder marcando a mensagem e o perfil do contato.",
+  "s": 85
+ },
+ {
+  "id": "atende-11-cobrar-pix",
+  "g": "atender",
+  "n": 11,
+  "t": "Cobrar por Pix",
+  "d": "Cadastrar a chave Pix da empresa e mandar a cobrança com QR code e Pix copia e cola.",
+  "s": 62
+ },
+ {
+  "id": "atende-12-demandas",
+  "g": "atender",
+  "n": 12,
+  "t": "Demandas da equipe",
+  "d": "Criar uma demanda com prazo, fazer, concluir com relato e prints, conferir ou devolver.",
+  "s": 79
+ },
+ {
+  "id": "atende-13-conexao",
+  "g": "config",
+  "n": 13,
+  "t": "Quando o WhatsApp para de receber",
+  "d": "Reiniciar a conexão ou desconectar e ler o QR code de novo.",
+  "s": 54
  }
 ]
