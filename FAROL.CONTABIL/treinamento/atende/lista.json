@@ -1,0 +1,58 @@
+[
+ {
+  "id": "atende-01-conectar",
+  "g": "config",
+  "n": 1,
+  "t": "Conectar o WhatsApp da empresa",
+  "d": "Colar os tokens da APIBrasil, ligar o histórico e ler o QR code com o celular.",
+  "s": 82
+ },
+ {
+  "id": "atende-02-agenda-grupos",
+  "g": "config",
+  "n": 2,
+  "t": "Agenda, planilha de clientes e grupos",
+  "d": "Buscar os contatos do WhatsApp, importar a planilha do cadastro, escolher os grupos e os supervisores.",
+  "s": 58
+ },
+ {
+  "id": "atende-03-atender",
+  "g": "atender",
+  "n": 3,
+  "t": "Atender a fila",
+  "d": "Assumir uma conversa, responder com texto, emoji, figurinha, arquivo e áudio.",
+  "s": 87
+ },
+ {
+  "id": "atende-04-nova-conversa",
+  "g": "atender",
+  "n": 4,
+  "t": "Começar uma conversa",
+  "d": "Procurar o cliente na agenda ou digitar o número e ver o histórico antes de escrever.",
+  "s": 50
+ },
+ {
+  "id": "atende-05-transferir-encerrar",
+  "g": "atender",
+  "n": 5,
+  "t": "Transferir, grupos e encerrar",
+  "d": "Passar o atendimento a um colega com recado, responder nos grupos e encerrar.",
+  "s": 52
+ },
+ {
+  "id": "atende-06-supervisores-status",
+  "g": "supervisor",
+  "n": 6,
+  "t": "Supervisores e Status do WhatsApp",
+  "d": "Acompanhar a equipe ao vivo, pedir uma conversa para si e publicar no Status.",
+  "s": 68
+ },
+ {
+  "id": "atende-07-relatorios",
+  "g": "supervisor",
+  "n": 7,
+  "t": "Relatórios do atendimento",
+  "d": "Atendimentos, tempo de espera e de resposta, números de cada atendente, horários e clientes, com planilha.",
+  "s": 67
+ }
+]
