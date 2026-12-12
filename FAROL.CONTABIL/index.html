@@ -67,6 +67,12 @@ body{grid-template-columns:auto;gap:28px}
 .novid .pts button.on i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--brand),#f0c048);animation:novBar 3.6s linear forwards}
 @keyframes novBar{from{width:0}to{width:100%}}
 .novid .pts .ctl{margin-left:auto;width:auto;height:auto;background:transparent;color:var(--sub);font-size:12px;padding:2px 6px}
+/* rodapé e aviso de cookies (11/12/2026): a Cem Por Um Sistemas como idealizadora e desenvolvedora, com os documentos legais */
+.rodape{grid-column:1/-1;width:100%;max-width:960px;justify-self:center;text-align:center;color:var(--sub);font-size:12.5px;line-height:1.7;padding:4px 8px 8px}
+.rodape a{color:inherit}.rodape .lk{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:2px}
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;max-width:760px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;box-shadow:0 10px 30px rgba(11,35,66,.18);padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:13.5px}
+.ck p{margin:0;flex:1 1 320px}.ck a{color:var(--brand)}.ck button{padding:8px 16px;font-size:14px}
+body.com-ck{padding-bottom:110px}
 </style>
 </head>
 <body>
@@ -79,7 +85,12 @@ body{grid-template-columns:auto;gap:28px}
   <p class="nota" id="sup"></p>
 </form>
 <aside class="novid" id="novid" aria-label="Novidades do portal"></aside>
+<footer class="rodape" aria-label="Sobre o portal">Portal idealizado e desenvolvido pela <b>Cem Por Um Sistemas (CPUSIS)</b> · CNPJ 35.443.259/0001-91 · Epitaciolândia – AC · WhatsApp (68) 99962-6799<br>© 2026 Cem Por Um Sistemas. Todos os direitos reservados.
+  <span class="lk"><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="cookies.html">Política de Cookies</a></span></footer>
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies"><p><b>Sem cookies de rastreamento.</b> O Farol Contábil não usa cookies de publicidade nem de estatística e não guarda os seus dados no navegador: só o necessário para o portal funcionar. <a href="cookies.html">Saiba mais</a></p><button type="button" id="ckOk">Entendi</button></div>
 <script>
+// aviso de cookies: só informa (não há cookie para aceitar). Fica sem lembrar a escolha, porque o portal não grava nada no navegador.
+(function () { var ck = document.getElementById('ck'); document.body.classList.add('com-ck'); document.getElementById('ckOk').onclick = function () { ck.remove(); document.body.classList.remove('com-ck'); }; })();
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 // novidades ao lado do login: cada melhoria vira um passo com a tela nova e balões apontando o que mudou; roda sozinho
 var NOV_TEMPO = 3600;
