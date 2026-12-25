@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://cidvuirvojpsmukfxpll.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Conectar o Claude ao Farol</title>
+<!--
+  Farol Contábil — entrada do conector do Claude (MCP). Só a equipe da CPUSIS.
+  A senha vai direto ao servidor do Farol; nada é guardado no navegador e a sessão do portal é fechada logo depois.
+  © Cem Por Um Sistemas (CPUSIS) — Epitaciolândia/AC.
+-->
+<style>
+:root{--brand:#2f6a9e;--ink:#0b2342;--sub:#5b6b80;--bg:#f4f6f9;--card:#fff;--line:#dbe3ec;--bad:#b3261e;--gold:#f0c048}
+@media (prefers-color-scheme:dark){:root{--brand:#7fb2e5;--ink:#e3eaf3;--sub:#97a6b8;--bg:#0c1320;--card:#131d2c;--line:#26344a;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
+.caixa{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:26px 24px;display:grid;gap:14px}
+.marca{display:flex;gap:12px;align-items:center}
+.marca img{width:46px;height:46px;border-radius:10px;object-fit:contain}
+.marca b{display:block;font-size:19px}
+.marca span{color:var(--sub);font-size:13px}
+.info{margin:0;font-size:14px;color:var(--sub)}
+.info b{color:var(--ink)}
+ul{margin:0;padding-left:20px;font-size:14px;color:var(--sub)}
+label{display:grid;gap:5px;font-size:14px;color:var(--sub)}
+input{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+.bts{display:flex;gap:10px}
+button{flex:1;font:inherit;font-weight:600;border:0;border-radius:9px;padding:11px;background:#0b2342;color:#fff;cursor:pointer;min-height:44px}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){button{background:var(--brand);color:#0b1523}}
+button:disabled{opacity:.6;cursor:progress}
+.erro{color:var(--bad);font-size:14px;min-height:1.2em}
+</style>
+</head>
+<body>
+<form class="caixa" id="f" autocomplete="on">
+  <div class="marca"><img src="../img/cpusis_farol.png" alt=""><div><b>Conectar o Claude ao Farol</b><span>Cem Por Um Sistemas</span></div></div>
+  <p class="info" id="quem"></p>
+  <ul>
+    <li>Só leitura: agentes, backups, certificados e o Cérebro.</li>
+    <li>Só para a equipe da CPUSIS.</li>
+    <li>Você pode desconectar quando quiser.</li>
+  </ul>
+  <label for="lg">Login do Farol<input id="lg" type="text" autocomplete="username" required></label>
+  <label for="sn">Senha<input id="sn" type="password" autocomplete="current-password" required></label>
+  <div class="bts"><button class="sec" id="nao" type="button">Cancelar</button><button id="b" type="submit">Entrar e conectar</button></div>
+  <div class="erro" id="e" role="alert"></div>
+</form>
+<script>
+(function () {
+  var API = 'https://cidvuirvojpsmukfxpll.supabase.co/functions/v1/farol';
+  var q = new URLSearchParams(location.search);
+  var p = { client_id: q.get('client_id') || '', redirect_uri: q.get('redirect_uri') || '', state: q.get('state') || '', code_challenge: q.get('code_challenge') || '', resource: q.get('resource') || '' };
+  var $ = function (id) { return document.getElementById(id); };
+  var host = '';
+  try { var u = new URL(p.redirect_uri); host = u.host; if (!/^(claude\.ai|claude\.com)$/.test(u.host) && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(u.host)) host = ''; } catch (e) { host = ''; }
+  if (!p.client_id || !p.code_challenge || !host) {
+    $('quem').textContent = 'Pedido de conexão inválido. Volte ao Claude e adicione o conector de novo.';
+    $('b').disabled = true; $('lg').disabled = true; $('sn').disabled = true; return;
+  }
+  $('quem').innerHTML = '';
+  var t1 = document.createTextNode('O '); var bb = document.createElement('b'); bb.textContent = (q.get('nome') || 'Claude') + ' (' + host + ')';
+  var t2 = document.createTextNode(' pede para consultar o Farol com o seu login.');
+  $('quem').appendChild(t1); $('quem').appendChild(bb); $('quem').appendChild(t2);
+  function voltar(extra) { var u = new URL(p.redirect_uri); Object.keys(extra).forEach(function (k) { u.searchParams.set(k, extra[k]); }); if (p.state) u.searchParams.set('state', p.state); location.replace(u.toString()); }
+  function post(url, corpo) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': url === API ? 'text/plain;charset=utf-8' : 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().catch(function () { throw new Error('Servidor respondeu ' + r.status + '. Tente de novo.'); }); });
+  }
+  $('nao').onclick = function () { voltar({ error: 'access_denied' }); };
+  $('f').onsubmit = function (ev) {
+    ev.preventDefault(); $('e').textContent = ''; $('b').disabled = true; $('b').textContent = 'Conectando...';
+    var token = '';
+    post(API, { acao: 'portal', fn: 'portalLogin', args: [$('lg').value, $('sn').value] })
+      .then(function (r) {
+        var l = r && r.r; if (!r.ok || !l || !l.ok || !l.token) throw new Error((l && l.erro) || r.erro || 'Login ou senha incorretos.');
+        token = l.token; $('sn').value = '';
+        return post(API + '/mcp/autorizar', { sessao: token, client_id: p.client_id, redirect_uri: p.redirect_uri, state: p.state, code_challenge: p.code_challenge, resource: p.resource });
+      })
+      .then(function (a) {
+        var fim = function () { if (!a || !a.ok || !a.redirect) throw new Error((a && a.erro) || 'Não foi possível conectar.'); location.replace(a.redirect); };
+        // fecha a sessão do portal aberta só para isto (o Claude usa o próprio token dele)
+        return post(API, { acao: 'portal', fn: 'portalSair', args: [token] }).then(fim, fim);
+      })
+      .catch(function (e) { $('e').textContent = e.message; $('b').disabled = false; $('b').textContent = 'Entrar e conectar'; $('sn').value = ''; });
+  };
+})();
+</script>
+</body>
+</html>
